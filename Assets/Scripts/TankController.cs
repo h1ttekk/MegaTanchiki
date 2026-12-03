@@ -6,7 +6,6 @@ public class TankController : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 6f;
-    [SerializeField, Range(0f, 1f)] private float reverseSpeedMultiplier = 0.6f;
     [SerializeField] private float rotationSpeed = 100f;
 
     [Header("Acceleration")]
@@ -29,9 +28,6 @@ public class TankController : MonoBehaviour
     private void Awake()
     {
         tankRigidbody = GetComponent<Rigidbody>();
-        tankRigidbody.constraints |= RigidbodyConstraints.FreezeRotationX;
-        tankRigidbody.constraints |= RigidbodyConstraints.FreezeRotationZ;
-        tankRigidbody.interpolation = RigidbodyInterpolation.Interpolate;
     }
 
     private void OnValidate()
@@ -95,7 +91,6 @@ public class TankController : MonoBehaviour
             moveDirection *
             currentMoveInput *
             moveSpeed *
-            (currentMoveInput < 0f ? reverseSpeedMultiplier : 1f) *
             Time.fixedDeltaTime;
 
         tankRigidbody.MoveRotation(nextRotation);
