@@ -3,7 +3,12 @@ guid: 09b592cb5e4a08642b539702f4881fa3
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tank
+    second: {fileID: 2100000, guid: b8924e1def5fbb64389345712f47a65a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
